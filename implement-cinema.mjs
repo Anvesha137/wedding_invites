@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+const path='src/experience.jsx';let s=fs.readFileSync(path,'utf8');
+s=s.replace("import {FixedScene} from './fixed-scene';", "import {FixedScene} from './fixed-scene';\nimport {CinemaAtmosphere,CinemaPortal,CinematicDate,useCinema} from './cinema';\nimport {cinemaProfile} from './cinema-config';");
+s=s.replace("{d?.id==='21'?<RoyalDateReveal/>:<DateReveal/>}","<CinematicDate design={d}/>");
+s=s.replace(' const layout=presentation(d),root=', ' const cinema=cinemaProfile(d);\n const layout=presentation(d),root=');
+s=s.replace(' useEffect(()=>{document.title=', ' useCinema(root,motion,opened);\n useEffect(()=>{document.title=');
+s=s.replace("if(!('IntersectionObserver' in window))return;", "if(!('IntersectionObserver' in window)){elements.forEach(el=>el.classList.add('is-visible'));return;}");
+s=s.replace('motion?2200:0','motion?cinema.duration:0');
+s=s.replace('className={`wedding experience immersive ', 'className={`wedding experience immersive cinema cinema-${cinema.name} choreography-${cinema.card} card-shape-${cinema.shape} ');
+s=s.replace(' <audio ref={audio}', ' <CinemaAtmosphere design={d}/>\n <audio ref={audio}');
+s=s.replace('<OpeningScene design={d}/>', '<OpeningScene design={d}/><CinemaPortal design={d}/>');
+fs.writeFileSync(path,s);
+fs.appendFileSync('src/main.jsx',"\nimport './cinema.css'\n");
+let t=fs.readFileSync('verify.mjs','utf8');
+t=t.replace("assert.ok(html.includes(design.id==='21'?'Reveal the date':'Tap to reveal the date'));", "assert.ok(html.includes('Tap to reveal the date'));assert.ok(html.includes('cinema-portal'));assert.ok(html.includes('cinema-atmosphere'));assert.ok(html.includes('cinema-date-stage'));");
+t=t.replace("assert.ok(html.includes('royal-date-slots'));",'');
+fs.writeFileSync('verify.mjs',t);
