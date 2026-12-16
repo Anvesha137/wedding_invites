@@ -148,3 +148,7 @@ import './photographic.css'
 import './storybook.css'
 
 import './fixed-scene.css'
+
+import './cinema.css'
+
+import './ayodhya.css'

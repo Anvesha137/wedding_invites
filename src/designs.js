@@ -30,3 +30,5 @@ const referenceCollection=[
  ['Save the date (City 2)','/artwork/themes/jaipur.webp','#a77c56','#fff1c9','none','palace','Jaipur']
 ];
 referenceCollection.forEach((r,i)=>{const d=designs[i];d.legacySlug=d.slug;d.name=r[0];d.slug=r[0].toLowerCase().replace(/[()]/g,'').replaceAll(' ','-');d.image=r[1];d.thumbnail=r[1].replace('.webp','-preview.webp');d.bg=r[2];d.ink=r[3];d.sceneInk=r[3];d.accent=r[3];d.ornament=r[4];d.sceneStyle=r[5];d.city=r[6];d.reference=true;d.mood='A continuous '+r[5]+' scene with layered invitation details';d.line='Together with our families, we invite you to celebrate.';if(i===0)d.overlay='/artwork/fixed/mountain-frame.webp';});
+
+Object.assign(designs.find(d=>d.slug==='ayodhya'),{image:'/artwork/fixed/ayodhya-wide.webp', portrait:'/artwork/fixed/ayodhya-phone.webp',thumbnail:'/artwork/fixed/ayodhya-phone-preview.webp',bg:'#392341',ink:'#fff0dc',accent:'#f3cd91',sceneInk:'#ffebd4',mood:'A starlit temple, a rose-petal aisle and a thousand lights'});

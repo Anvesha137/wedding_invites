@@ -60,3 +60,13 @@ The first 20 invitations now keep their scenery and decorative layers fixed to t
 The first 14 catalogue entries use these public reference names: Mountain, Ayodhya, City, City 2, City 3, Meenaya, Laavan, Meenaya 2, Raabta 2, Whimsical, Raabta, Beach, Thalassa, and Save the date (City 2). They use original code/artwork; they are not pixel-identical copies or purchased vendor templates. Old theme URLs continue to resolve through legacySlug. The two video-inspired designs remain available.
 
 Build and server rendering checks cover the complete feature set. Responsive checks verify the compiled grid cascade, not device appearance. Browser visual and animation verification remains pending after local preview navigation timed out.
+
+## Cinematic motion redesign
+All 22 templates now use a named cinematic profile in src/cinema-config.js. There are nine entrance mechanisms (hinged doors, curtains, vertical split, folding panels, rising panels, petal bloom, shutter, waves and eclipse), 22 card entrance choreographies, seven image silhouettes/layout families, and eight replayable date interactions. Date reveals replace the old shared scratch card. The Royal Scroll still unfurls with scrolling.
+
+The viewport-anchored scene now has scroll-driven camera zoom and pointer parallax, foreground depth, drifting lanterns/petals/confetti/bubbles/embers/stars, moving light rays and birds. Temple/palace profiles add receding arch geometry. Couple portraits, story rules, gallery photographs, event highlights and countdown frames have coordinated motion. Pause motion and the OS reduced-motion preference stop the effects. Mobile uses fewer ambient elements, single-column events, bounded type and touch-sized controls; no wheel interception or scroll hijacking.
+
+Validation: npm run build; node verify.mjs; node verify-responsive.mjs; node verify-cinema.mjs. The motion tests check camera bounds and reverse scrolling, including zero-height viewport input. Browser/device visual QA is still pending: the local browser connection timed out, and Windows Computer Use could not confidently determine the browser URL. These checks do not establish the appearance or frame rate on real phones.
+
+## Ayodhya
+Open /?theme=ayodhya. This design uses a dedicated continuous temple scene, with separate original portrait and landscape images. Ganesh, hanging bells, a star field and the couple's names lead into the date and family blessing. The opening and first scroll were checked in the in-app browser at desktop and phone sizes. Chrome was unavailable while the desktop was locked.
