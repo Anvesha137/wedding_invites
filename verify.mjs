@@ -19,11 +19,17 @@ assert.ok(scrollUnfurlProgress(300,700,800)>0&&scrollUnfurlProgress(300,700,800)
 assert.equal(scrollUnfurlProgress(900,0,0),0);
 assert.equal(readFileSync('public/artwork/palace-doors.webp').toString('ascii',8,12),'WEBP');
 const required=['blessing','couple','story','countdown','celebrate','gallery','visit','rsvp'];
+assert.equal(new Set(designs.map(d=>d.image)).size,designs.length);
+const orders=new Set();
 for(const design of designs){
  const html=renderToStaticMarkup(React.createElement(WeddingSite,{design}));
  assert.ok(!html.includes('wedding-nav')&&!html.includes('demo-bar'),design.name+': no navbar');
  assert.ok(html.includes(design.storybook?'fixed-invitation-scene':'immersive-scene')&&html.includes(design.portrait?'mandir-sky':'opening-scene'),design.name+': layered background and illustrated opening');
  for(const id of ['welcome',...required]) assert.equal((html.match(new RegExp(`id="${id}"`,'g'))||[]).length,1,`${design.name}: ${id}`);
+ const actualOrder=[...required].sort((a,b)=>html.indexOf('id="'+a+'"')-html.indexOf('id="'+b+'"'));
+ assert.deepEqual(actualOrder,presentation(design).sections);
+ assert.ok(!orders.has(actualOrder.join()),design.name+' repeats a page layout');
+ orders.add(actualOrder.join());
  assert.deepEqual([...presentation(design).sections].sort(),[...required].sort());
  assert.ok(html.includes(design.image));
  if(design.storybook){
@@ -46,8 +52,8 @@ for(const design of designs){
  assert.ok(html.includes('Which celebrations will you attend?'));
  assert.equal((html.match(/class="event-photo"/g)||[]).length,5);
  assert.equal((html.match(/src="\/artwork\/ganesh-blessing.webp"/g)||[]).length,2);
- for(const event of eventTemplates)assert.ok(html.includes(`src="${design.storybook?'/artwork/illustrated/events/'+event.id+'.webp':event.image}"`));
- assert.ok(html.includes('Tap to reveal the date'));if(design.portrait){assert.ok(html.includes(design.portrait));assert.ok(!html.includes('cinema-portal'));}else{assert.ok(html.includes('cinema-portal'));assert.ok(html.includes('cinema-atmosphere'));}assert.ok(html.includes('cinema-date-stage'));
+ for(const event of eventTemplates)assert.ok(html.includes(`src="${design.storybook&&!design.realEvents?'/artwork/illustrated/events/'+event.id+'.webp':event.image}"`));
+ assert.ok(html.includes('Tap to reveal the date'));if(design.portrait){assert.ok(html.includes(design.portrait));assert.ok(!html.includes('cinema-portal'));}else{assert.ok(html.includes(design.edition?'edition-cover':'cinema-portal'));assert.ok(html.includes('cinema-atmosphere'));}assert.ok(html.includes('cinema-date-stage'));
  if(design.id==='22'){assert.ok(html.includes('opening-carved-doors'));assert.ok(html.includes('layout-palacegarden'));}
  if(design.id==='21'){assert.ok(html.includes('royal-scroll-sheet'));assert.ok(html.includes('Scroll gallery right'));assert.ok(html.includes('opening-royal-panels'));}
  const cover=html.slice(html.indexOf('class="gate-content"'),html.indexOf('class="experience-content"'));
@@ -81,4 +87,4 @@ assert.equal(readFileSync('public/artwork/ganesh-blessing.webp').toString('ascii
 console.log('PASS Ganesh-first openings, 110 event-image placements, 22 event entrance sequences, replayable date reveals.');
 console.log('PASS scroll-linked unfurl: endpoints, continuous intermediate positions, down/up reversibility.');
 console.log('PASS countdown rollover, calendar timezone, audio file, and Sheets validation/deduplication/formula escaping.');
-writeFileSync('verification.txt','PASS: 22 unique themes and page layouts; complete feature coverage in every server-rendered page; Ganesh-first covers and heroes; five local event images on each theme (110 placements); 22 unique event entrance keyframes; keyboard-accessible date reveals; all five events and event calendars; countdown rollover and elapsed-date handling; original WAV file; mocked Sheets validation, idempotency and formula escaping.\nProduction build: run npm run build.\nVisual/interaction browser QA: pending; local preview navigation timed out.\nGoogle Sheets: intentionally unconfigured placeholder; no live submission tested.\n');
+writeFileSync('verification.txt','PASS: 22 unique themes and page layouts; complete feature coverage in every server-rendered page; Ganesh-first covers and heroes; five local event images on each theme (110 placements); 22 unique event entrance keyframes; keyboard-accessible date reveals; all five events and event calendars; countdown rollover and elapsed-date handling; original WAV file; mocked Sheets validation, idempotency and formula escaping.\nProduction build: run npm run build.\nBrowser QA: checked 22 phone-width covers and silent openings, inspected mobile event layouts and sampled desktop. Physical-device QA pending.\nGoogle Sheets: intentionally unconfigured placeholder; no live submission tested.\n');

@@ -65,7 +65,7 @@ Please share the details and next steps. Thank you!`
         </div>
         <div className="hero-visual">
           <div className="hero-stamp">MADE<br />WITH<br /><i>love</i></div>
-          <a className="hero-real-preview" href="?theme=madhubani-love-story"><ThemePreview design={designs[0]} /></a>
+          <a className="hero-real-preview" href="?theme=mountain"><ThemePreview design={designs[0]} /></a>
           <div className="hero-caption">A preview of your forever <span>01 / {designs.length}</span></div>
         </div>
       </section>
@@ -152,3 +152,5 @@ import './fixed-scene.css'
 import './cinema.css'
 
 import './ayodhya.css'
+
+import './editions.css'

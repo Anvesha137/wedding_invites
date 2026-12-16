@@ -38,10 +38,10 @@ export const eventTemplates = [
 // Every theme gets the complete feature set; presentation and section sequence differ.
 const rows=[
  ['folio','embroidered','fish','scroll','blessing,couple,story,countdown,celebrate,gallery,visit,rsvp'],
- ['earth','circle','dancer','circle','blessing,countdown,celebrate,couple,story,gallery,visit,rsvp'],
+ ['earth','circle','dancer','circle','blessing,celebrate,couple,story,gallery,countdown,visit,rsvp'],
  ['garden','arches','petal','doors','blessing,couple,countdown,story,celebrate,gallery,visit,rsvp'],
  ['palace','palace','petal','doors','countdown,blessing,celebrate,couple,story,gallery,visit,rsvp'],
- ['pond','lotus','lotus','curtain','blessing,countdown,couple,story,gallery,celebrate,visit,rsvp'],
+ ['pond','lotus','lotus','curtain','story,couple,blessing,countdown,gallery,celebrate,visit,rsvp'],
  ['textile','vine','leaf','scroll','blessing,story,couple,countdown,celebrate,gallery,visit,rsvp'],
  ['festival','diamonds','diamond','curtain','countdown,blessing,couple,celebrate,story,gallery,visit,rsvp'],
  ['mandala','radial','dot','circle','blessing,couple,countdown,celebrate,story,gallery,visit,rsvp'],
@@ -49,7 +49,7 @@ const rows=[
  ['valley','botanical','leaf','book','blessing,story,couple,gallery,countdown,celebrate,visit,rsvp'],
  ['baraat','truck','diamond','curtain','countdown,celebrate,blessing,couple,story,gallery,visit,rsvp'],
  ['comic','doodle','heart','envelope','couple,story,blessing,countdown,celebrate,gallery,visit,rsvp'],
- ['storybook','toile','petal','book','blessing,story,couple,countdown,celebrate,gallery,visit,rsvp'],
+ ['storybook','toile','petal','book','couple,gallery,blessing,celebrate,story,countdown,visit,rsvp'],
  ['wash','watercolour','petal','envelope','blessing,couple,gallery,story,countdown,celebrate,visit,rsvp'],
  ['meadow','wildflower','leaf','curtain','countdown,blessing,celebrate,visit,couple,story,gallery,rsvp'],
  ['magazine','type','line','book','couple,blessing,story,countdown,celebrate,gallery,visit,rsvp'],
