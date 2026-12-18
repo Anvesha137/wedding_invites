@@ -1,0 +1,235 @@
+/* Hand-engraved controls and the transition from cover to interior. */
+.experience.immersive.cinema[class][class] .invitation-gate .gate-content button.wax-seal {
+ display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;
+ background:linear-gradient(120deg,#251814,var(--seal-tone,#552e26),#291716)!important;
+ border:1px solid #f5d497!important;border-radius:60px;outline:1px solid #c4985966;outline-offset:3px;
+ box-shadow:0 8px 28px #24150c50,inset 0 1px 1px #fff4;max-width:94%;min-width:0;
+ padding:5px 21px 5px 5px;height:auto;min-height:0;overflow:visible;flex:none;cursor:pointer;
+}
+.experience.immersive.cinema[class][class] .invitation-gate .gate-content button.wax-seal small{
+ display:block;color:#fff0d7;position:static;margin:0;font:500 11px/1.35 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;transform:none;
+}
+.experience .wax-seal:focus-visible{outline:3px solid white!important}
+.engraving{display:block;flex:none;width:clamp(40px,6svh,58px);aspect-ratio:1;fill:none;stroke:#653604;background:conic-gradient(from 20deg,#bd8037,#fff8bf,#cc9142,#ffdb8a,#a66e29,#f5cb75,#bd8037);box-shadow:0 1px 3px #150e07,inset 0 0 4px #784408;border-radius:50%;transition:rotate .7s}
+.motion-on .wax-seal:hover .engraving{rotate:20deg}
+.motion-on .engraving path{stroke-dasharray:420;animation:etch 2.1s ease-out both}
+@keyframes etch{from{stroke-dashoffset:420}}
+.experience:is(.edition-01,.edition-03,.edition-12,.edition-13,.edition-19){--seal-tone:#143154}
+.experience:is(.edition-06,.edition-10,.edition-11,.edition-15){--seal-tone:#244d38}
+.experience:is(.edition-05,.edition-08,.edition-09,.edition-21){--seal-tone:#882849}
+.experience:is(.edition-16,.edition-18,.edition-20){--seal-tone:#242227}
+.experience.immersive.cinema:is(.edition-14,.edition-16,.edition-17,.edition-18,.edition-20)[class][class] .invitation-gate .gate-content button.wax-seal{border-radius:3px}
+.experience.immersive.cinema[class].developing .experience-content{visibility:visible;pointer-events:none}
+.developing.motion-on .experience-content #welcome{animation:enter-scene 2.8s cubic-bezier(.2,.7,.21,1) both}
+@keyframes enter-scene{0%,22%{opacity:0;transform:perspective(1250px) translateZ(-380px) translateY(6vh)}70%{opacity:1}100%{transform:none}}
+.developing .wax-seal .engraving{opacity:0}
+.release{position:absolute;z-index:100;top:var(--seal-y);left:var(--seal-x);pointer-events:none;transform:translate(-50%,-50%);perspective:900px}
+.release .engraving{animation:release-sign 1.65s cubic-bezier(.48,.02,.21,1) both}
+.release .engraving path{animation:none}
+@keyframes release-sign{0%{transform:none}22%{transform:translateZ(175px) rotate(-10deg);filter:brightness(1.4)}42%{opacity:1}100%{transform:var(--release);opacity:0}}
+.release i{position:absolute;left:50%;top:50%;width:7px;height:15px;border-radius:80% 0;background:linear-gradient(#fff2ba,var(--accent));animation:gold-dust 1.45s var(--lag) both}
+@keyframes gold-dust{from{transform:rotate(var(--ray)) translateY(0) scale(0)}40%{opacity:1}to{opacity:0;transform:rotate(var(--ray)) translateY(calc(-1 * var(--distance))) rotateY(300deg)}}
+.motion-on.developing .invitation-gate .facet{animation-delay:calc(.18s + var(--delay));box-shadow:inset 0 0 0 1px #efc48855}
+.motion-on.developing .invitation-gate .facet:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 32%,#ffefc96e 46%,transparent 57%);background-size:400% 100%;animation:polish 1.35s both}
+@keyframes polish{from{background-position:100% 0}to{background-position:0 0}}
+.motion-on.curated .edition-panel .edition-art{animation:breathing-landscape 15s ease-in-out infinite alternate}
+@keyframes breathing-landscape{to{filter:saturate(1.17) brightness(1.06)}}
+@media(max-height:650px){
+ .experience.immersive.cinema.curated[class][class] .invitation-gate .gate-content{height:auto;min-height:100dvh;gap:9px}
+ .experience.curated .edition-type{margin-bottom:8px}
+}
+/* The backdrop drifts slowly. Foreground paper and its inset photo travel in opposite directions. */
+.experience.motion-on.invitation-open .fixed-invitation-scene .fixed-scene-image{
+ transform:translate3d(calc(-1px * var(--camera-x)),calc(var(--camera-drift)*1.65px - var(--camera-y)*1px),0) scale(calc(var(--camera-zoom) + .08))!important;
+}
+.experience.motion-on.invitation-open .fixed-scene-overlay{translate:calc(var(--camera-x)*1.8px) calc(var(--camera-drift)*-2px);scale:1.14}
+.experience.motion-on.invitation-open .fixed-scene-tint{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--bg) 58%,transparent) 50%,transparent),color-mix(in srgb,var(--bg) 62%,transparent)}
+.motion-on .arrival figure img{translate:0 calc(var(--local-depth,0)*-38px)}
+.motion-on .arrival figure figcaption{translate:0 calc(var(--local-depth,0)*-30px)}
+.motion-on .rituals .ritual-panels .ritual-card .event-photo img{
+ animation:none;scale:1.2;translate:calc(var(--camera-x)*-.5px) calc(var(--local-depth,0)*8%);transition:translate .18s ease-out;
+}
+.motion-on .rituals .ritual-panels .ritual-card .ritual-mark{translate:0 calc(var(--local-depth,0)*-16px);rotate:calc(var(--local-depth,0)*-28deg)}
+.motion-on .full-programme .ritual-panels .ritual-card{
+ animation:none;transform:perspective(1400px) translateZ(calc(var(--local-depth,0) * -34px)) rotateX(calc(var(--local-depth,0) * 7deg)) rotateY(calc(var(--camera-x,0) * .22deg));
+ transition:transform .22s ease-out;transform-origin:center;
+}
+.motion-on .full-programme .ritual-panels .ritual-card.in-frame{animation:paper-entry 1.05s var(--curve) backwards}
+@keyframes paper-entry{from{opacity:0;transform:perspective(1300px) var(--unfold)}}
+.motion-on .full-programme .ritual-card:not(.in-frame) .ritual-flecks b{animation-play-state:paused}
+.motion-on .full-programme .ritual-card.in-frame .event-photo{animation:print-photo 1.15s var(--curve) both}
+@keyframes print-photo{from{clip-path:var(--print-from,inset(0 0 100%));filter:saturate(.3)}to{clip-path:var(--print-to,inset(0));filter:saturate(1)}}
+.rituals .fabric{display:flex;gap:5px;margin:9px 0 1px}
+.fabric i{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1px #92765066,inset 1px 2px 3px #fff6,inset -2px -1px 3px #33200e38;background-image:repeating-linear-gradient(45deg,#fff2 0 1px,transparent 1px 3px)}
+.rituals .running-order{display:flex;gap:6px 20px;flex-wrap:wrap;padding:8px 0;margin-bottom:42px;border-block:1px solid var(--rule);justify-content:space-evenly}
+.rituals .running-order a{display:flex;align-items:center;gap:6px;font:italic 18px Georgia;text-decoration:none}
+.running-order a:hover{text-decoration:underline}
+.running-order a span{font:500 10px 'DM Sans';letter-spacing:.1em}
+.full-programme .ritual-panels{position:relative;grid-template-columns:minmax(0,1fr);gap:clamp(48px,9vh,120px);perspective:none}
+.full-programme .ritual-panels .ritual-card{scroll-margin-top:7svh;position:relative;min-width:0;box-shadow:0 22px 54px #1a0c1e26,0 1px 2px #361c191a}
+.full-programme .ritual-card .ritual-copy dd{overflow-wrap:anywhere}
+.full-programme .ritual-copy header{align-items:center}
+.full-programme .ritual-card .ritual-actions{flex-flow:row wrap}
+.full-programme .ritual-card .ritual-actions>*{white-space:normal}
+.full-programme .ritual-card:target{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:860px){
+ .experience.immersive.cinema[class] .rituals.w-section{padding:60px clamp(14px,4vw,28px) 80px}
+ .rituals .running-order{gap:0 14px}
+ .rituals .running-order a{font-size:16px}
+ .rituals .ritual-panels .ritual-card .ritual-copy header{flex-wrap:wrap}
+ .rituals .ritual-panels .ritual-card .ritual-copy h3{font-size:clamp(24px,7.5vw,34px);overflow-wrap:anywhere}
+ .rituals .ritual-card .ritual-copy p{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.experience .engraving,.experience .engraving path{animation:none!important;transition:none}}
+
+@media(min-width:861px){.full-programme .ritual-panels .ritual-card{grid-template-areas:var(--reverse-side,var(--folio))}}
+/* Individual programmes. Each inherits the typography and grid of its own invitation. */
+.mode-trail {--unfold:translateY(120px) rotateX(32deg)}
+.mode-trail.full-programme .ritual-panels{padding-left:clamp(14px,4vw,48px);border-left:1px dashed currentColor}
+.mode-trail.full-programme article.ritual-card:before{content:'';position:absolute;width:12px;height:12px;left:calc(-1 * clamp(14px,4vw,48px) - 7px);top:14%;rotate:45deg;background:var(--ink);box-shadow:0 0 0 4px var(--bg)}
+.mode-trail.full-programme .ritual-card{border-radius:180px 180px 0 0;--crop:320px}
+.mode-petals{--unfold:scale(.68) rotateY(20deg);--print-from:circle(0%);--print-to:circle(75%)}
+.mode-petals.full-programme .ritual-card{width:min(100%,740px);justify-self:center;text-align:center;background:linear-gradient(120deg,#fff3d8,#fffdf3,#ffe1bd);color:#6c2f1e;outline:4px double #ac723a;outline-offset:-10px;padding:clamp(26px,4vw,48px);border-radius:48% 48% 6px 6px / 85px 85px 6px 6px}
+.mode-petals.full-programme .fabric,.mode-seal.full-programme .fabric{justify-content:center}
+.mode-petals.full-programme article+article:before{content:'❧';position:absolute;bottom:100%;left:50%;translate:-50% 0;color:#ffdc98;font:42px Georgia}
+.mode-film{--unfold:rotateX(-18deg) translateY(-100px);--print-from:inset(49% 0)}
+.mode-film.full-programme .ritual-panels{padding:22px 0;gap:0;background:#080e17}
+.mode-film.full-programme .ritual-card{box-shadow:none;border-block:14px dotted #eadac3;color:#fef0d6;background:#121725;margin:12px 0}
+.mode-film.full-programme .event-photo:after{content:'REC   ●';position:absolute;top:15px;right:18px;color:white;font:12px monospace;letter-spacing:.15em;text-shadow:0 1px 4px black}
+.mode-book{--unfold:rotateY(-65deg);--print-from:inset(0 100% 0 0)}
+.mode-book.full-programme .ritual-card{transform-origin:left;background:linear-gradient(90deg,#fff9e8,#ffefd3 48%,#e1c9a3 50%,#fff1d4 52%,#fff8ed);color:#5b2f21;border-block:4px double #b48749;border-radius:3px 14px 14px 3px}
+.mode-book.full-programme article.ritual-card:nth-child(even){--reverse-side:"picture head" "picture words" "picture info" "picture actions";transform-origin:right;--unfold:rotateY(65deg)}
+.mode-fan{--unfold:rotateZ(-17deg) translateX(-32%);--print-from:inset(0 0 0 95%)}
+.mode-fan.full-programme article.ritual-card{transform-origin:right bottom;border-radius:4px 74px 4px 74px}
+.mode-fan.full-programme article.ritual-card:nth-child(even){--unfold:rotateZ(17deg) translateX(32%);border-radius:74px 4px 74px 4px;--border-radius:0 50% 0 50%;--reverse-side:"head picture" "words picture" "info picture" "actions picture"}
+.mode-steps{--unfold:translate3d(-12%,16%,120px) rotateY(22deg)}
+.mode-steps.full-programme .ritual-card{border-left:7px double currentColor;box-shadow:6px 7px var(--bg),7px 8px var(--ink),12px 14px var(--bg),13px 15px var(--ink)}
+.mode-steps.full-programme .ritual-card header{border-bottom:2px dashed}
+.mode-days{--unfold:translateZ(-350px) rotateX(-32deg);--print-from:inset(0 50%)}
+.mode-days.full-programme .ritual-panels{gap:18px}
+.mode-days.full-programme article.ritual-card:is(:first-child,:nth-child(3)){margin-top:56px}
+.mode-days.full-programme article.ritual-card:is(:first-child,:nth-child(3)):before{content:'Day one';font:italic 34px Georgia;position:absolute;bottom:calc(100% + 10px);left:0}
+.mode-days.full-programme article.ritual-card:nth-child(3):before{content:'Day two'}
+.mode-days.full-programme article.ritual-card:nth-child(n+3){background:#fff4d8;border-top:6px solid #d88526}
+.mode-ribbon{--unfold:rotateY(45deg) translateZ(-180px);--print-from:inset(100% 0 0)}
+.mode-ribbon.full-programme .ritual-panels{background:linear-gradient(90deg,transparent 48%,#963d58 48%,#d6798e 50%,#963d58 52%,transparent 52%)}
+.mode-ribbon.full-programme article.ritual-card{border-radius:55px 0;outline:1px dashed #a55470;outline-offset:-8px}
+.mode-ribbon.full-programme article.ritual-card:nth-child(even){border-radius:0 55px;--border-radius:0 110px;--unfold:rotateY(-45deg) translateZ(-180px)}
+.mode-moon{--unfold:rotateZ(-9deg) translateY(40%);--print-from:circle(0 at 0% 50%);--print-to:circle(120% at 0% 50%)}
+.mode-moon.full-programme article.ritual-card{box-shadow:none;border-block:1px solid currentColor;background:linear-gradient(115deg,#1b102f,#451c48);color:#ffeadd}
+.mode-moon.full-programme article.ritual-card:nth-child(even){--reverse-side:"head picture" "info picture" "words words" "actions actions";--print-from:circle(0 at 100% 50%);--print-to:circle(120% at 100% 50%)}
+.mode-herbarium{--unfold:rotateX(30deg) rotateZ(-9deg)}
+.mode-herbarium.full-programme article.ritual-card{background:#fffaf1;outline:1px solid #ad977c;outline-offset:-7px}
+.mode-herbarium.full-programme article.ritual-card:after,.mode-stack.full-programme article.ritual-card:after{content:'';position:absolute;top:-10px;left:38%;width:24%;height:26px;rotate:-6deg;background:repeating-linear-gradient(45deg,#cbb28e99 0 3px,#e8d3a8aa 3px 5px)}
+.mode-tiles{--unfold:translate3d(0,-12%,210px);--print-from:inset(45% 45% round 50%)}
+.mode-tiles.full-programme .ritual-panels{gap:12px;padding:10px;border:6px double}
+.mode-tiles.full-programme article.ritual-card{border:1px solid;box-shadow:none}
+.mode-tiles.full-programme article.ritual-card:nth-child(odd){color:#f3e6b7;background:#204d40}
+.mode-shore{--unfold:translateX(-130px) skewY(-9deg);--print-from:ellipse(0 0 at 50% 100%);--print-to:ellipse(120% 135% at 50% 100%)}
+.mode-shore.full-programme article.ritual-card{padding:0 0 34px;overflow:hidden;border-radius:0 0 50% 50% / 0 0 22px 22px}
+.mode-shore.full-programme article.ritual-card .ritual-copy>*{margin-inline:5%!important}
+.mode-shore.full-programme article.ritual-card:nth-child(even){background:#184953;color:#fff7db;--unfold:translateX(130px) skewY(9deg)}
+.mode-compass{--unfold:rotateZ(-24deg) scale(.72);--print-from:circle(0% at 50% 0);--print-to:circle(120% at 50% 0)}
+.mode-compass.full-programme .ritual-panels{border-right:1px solid;padding-right:16px}
+.mode-compass.full-programme article.ritual-card{border-radius:0 0 0 46px;border-bottom:6px solid #2253a4}
+.mode-compass.full-programme article.ritual-card:after{content:'✦';position:absolute;right:10px;top:-12px;color:#245091;background:white;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;outline:1px solid #2253a4}
+.mode-calendar{--unfold:rotateX(-54deg);--print-from:inset(0 0 95%)}
+.mode-calendar.full-programme article.ritual-card{transform-origin:top;border-top:16px solid #b85332;box-shadow:0 6px #f6e9cd,0 8px #bb987b,0 16px #fff9e7,0 17px #bb987b}
+.mode-calendar.full-programme article.ritual-card:before{content:'';position:absolute;top:-30px;left:12%;right:12%;height:26px;background:repeating-linear-gradient(90deg,#914023 0 3px,#fee2bc 4px 6px,#914023 7px 8px,transparent 8px 12%)}
+.mode-bouquet{--unfold:translateY(14%) rotateY(30deg) rotateZ(11deg)}
+.mode-bouquet.full-programme article.ritual-card{border-radius:4px 54px;border:1px solid #789064}
+.mode-bouquet.full-programme article.ritual-card:nth-child(even){border-radius:54px 4px;--border-radius:45% 45% 45% 0;--reverse-side:"picture head" "picture words" "info info" "actions actions"}
+.mode-index{--unfold:translateX(-20%) skewX(-12deg);--print-from:inset(0 0 0 100%)}
+.mode-index.full-programme article.ritual-card{background:var(--bg);box-shadow:none;padding:20px;border-block:3px solid}
+.mode-index.full-programme article.ritual-card h3{text-transform:uppercase;font-family:'DM Sans',sans-serif!important;font-weight:700!important}
+.mode-index.full-programme article.ritual-card:not(:hover) .event-photo img{filter:grayscale(1)}
+.mode-index.full-programme .event-photo img{transition:filter .7s}
+.mode-stamps{--unfold:rotateY(-60deg) rotateZ(12deg);--print-from:inset(100% 0 0 0)}
+.mode-stamps.full-programme article.ritual-card{background:#fff7de;outline:2px dashed #b27f49;outline-offset:-9px;rotate:-1deg}
+.mode-stamps.full-programme article.ritual-card:nth-child(even){rotate:1deg;--reverse-side:"head picture" "info picture" "words picture" "actions actions"}
+.mode-stack{--unfold:translate3d(8%,24%,-160px) rotateZ(-15deg);--print-from:inset(0 0 98%)}
+.mode-stack.full-programme article.ritual-card{background:#fffefa;rotate:-2deg;box-shadow:0 5px 14px #44291a42}
+.mode-stack.full-programme article.ritual-card:nth-child(even){rotate:2deg;--unfold:translate3d(-8%,24%,-160px) rotateZ(15deg)}
+.mode-orbit{--unfold:rotateY(-18deg) rotateZ(40deg) scale(.5);--print-from:circle(0);--print-to:circle(72%)}
+.mode-orbit.full-programme article.ritual-card{border:1px solid #c6af83;border-radius:48px;background:radial-gradient(ellipse at top,#293a60,#091126)}
+.mode-orbit.full-programme .event-photo{outline:1px solid #ecd39f!important;outline-offset:6px!important}
+.mode-programme{--unfold:translateY(-25%) scaleX(.8);--print-from:inset(0 49%)}
+.mode-programme.full-programme article.ritual-card{background:#121212;color:#f2dfbc;border:4px double #c19a57;outline:1px solid #bb9859;outline-offset:4px}
+.mode-programme.full-programme article.ritual-card .ritual-copy header{border-bottom:1px dashed}
+.mode-seal{--unfold:scaleY(.12);--print-from:inset(50% 0)}
+.mode-seal.full-programme .ritual-panels{gap:0;max-width:740px;margin:auto;border-block:12px ridge #d4a553}
+.mode-seal.full-programme article.ritual-card{padding:36px clamp(20px,5vw,56px);background:linear-gradient(90deg,#e0be83,#fff8e1 7%,#fff7dd 93%,#e0be83);color:#742837;text-align:center;border-bottom:3px double;box-shadow:none;transform-origin:top}
+.mode-windows{--unfold:rotateY(56deg) translateX(8%);--print-from:inset(0 50% 0 50%)}
+.mode-windows.full-programme article.ritual-card{border-radius:110px 110px 6px 6px;border:5px double #d5a554;background:#fff3da;color:#7d283a;padding:36px 20px}
+.mode-windows.full-programme article.ritual-card:nth-child(even){--unfold:rotateY(-56deg) translateX(-8%)}
+@media(max-width:860px){
+ .mode-book.full-programme article.ritual-card{background:linear-gradient(90deg,#ddbea1,#fff3d9 5%,#fffbef);padding-left:26px}
+ .mode-windows.full-programme article.ritual-card{padding-top:54px}
+ .mode-steps.full-programme .ritual-panels{padding-right:12px}
+ .mode-orbit.full-programme article.ritual-card{padding:26px}
+ .mode-fan.full-programme article.ritual-card,.mode-ribbon.full-programme article.ritual-card,.mode-bouquet.full-programme article.ritual-card{padding:24px}
+ .mode-trail.full-programme article.ritual-card{border-radius:115px 115px 0 0}
+}
+@media(min-width:861px){
+ .mode-trail.full-programme article.ritual-card,.mode-fan.full-programme article.ritual-card,.mode-compass.full-programme article.ritual-card{width:85%}
+ .mode-trail.full-programme article.ritual-card:nth-child(even){width:100%}
+ .mode-fan.full-programme article.ritual-card:nth-child(even),.mode-compass.full-programme article.ritual-card:nth-child(odd){justify-self:end}
+ .mode-steps.full-programme article.ritual-card{width:80%;margin-left:calc(var(--n)*5%)}
+ .mode-moon.full-programme article.ritual-card,.mode-stack.full-programme article.ritual-card{width:min(100%,670px);justify-self:center}
+ .mode-moon.full-programme .event-photo,.mode-orbit.full-programme .event-photo{aspect-ratio:1!important;height:auto!important;max-width:330px!important;justify-self:center}
+ .mode-ribbon.full-programme article.ritual-card{width:82%;justify-self:center}
+ .mode-ribbon.full-programme article.ritual-card:nth-child(odd){width:94%}
+ .mode-index.full-programme article.ritual-card:nth-child(even){--reverse-side:"head picture" "words picture" "info picture" "actions picture";--crop:430px}
+ .mode-programme.full-programme .ritual-panels{gap:26px}
+ .mode-programme.full-programme article.ritual-card{border-right:14px double #ccaa64}
+ .mode-stamps.full-programme article.ritual-card{width:88%;justify-self:center}
+}
+@media(min-width:1000px){
+ .experience.immersive.cinema[class] .rituals.full-programme:is(.mode-herbarium,.mode-windows,.mode-bouquet,.mode-calendar,.mode-orbit){max-width:1240px}
+ .full-programme:is(.mode-herbarium,.mode-windows,.mode-bouquet,.mode-calendar,.mode-orbit) .ritual-panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+ .full-programme:is(.mode-herbarium,.mode-windows,.mode-bouquet,.mode-calendar,.mode-orbit) .ritual-card{grid-template-columns:minmax(0,1fr);grid-template-areas:var(--mobile);align-content:center}
+ .mode-herbarium.full-programme article.ritual-card:nth-child(even){translate:0 100px}
+ .mode-calendar.full-programme article.ritual-card:first-child,.mode-orbit.full-programme article.ritual-card:nth-child(3),.mode-windows.full-programme article.ritual-card:last-child,.mode-bouquet.full-programme article.ritual-card:nth-child(3),.mode-herbarium.full-programme article.ritual-card:last-child{grid-column:1/-1;grid-template-columns:var(--widths);grid-template-areas:var(--folio)}
+ .mode-herbarium.full-programme article.ritual-card:last-child{margin-top:100px}
+ .mode-calendar.full-programme .ritual-panels{row-gap:66px}
+ .mode-windows.full-programme article.ritual-card .ritual-copy header{justify-content:center;text-align:center}
+ .mode-orbit.full-programme article.ritual-card:nth-child(3){border-radius:180px;padding-inline:14%}
+}
+
+/* Wide screens unfold as a three-panel invitation. */
+.endpaper{display:none}
+@media(min-aspect-ratio:1/1){
+ .curated .edition-cover{perspective:1500px}
+ .edition-cover .edition-wash{filter:saturate(.9);background-position:50% 67%;scale:1.04}
+ .endpaper{
+  display:grid;place-items:center;position:absolute;top:0;bottom:0;width:calc((100% - 73svh)/2 + 1px);
+  background:linear-gradient(90deg,#21100026,transparent 8%,transparent 80%,#1b0b002b),color-mix(in srgb,var(--bg) 84%,transparent);
+  isolation:isolate;color:var(--accent);overflow:hidden;
+ }
+ .endpaper.left{left:0;transform-origin:left;--fold:-105deg}
+ .endpaper.right{right:0;transform-origin:right;--fold:105deg}
+ .endpaper:before,.endpaper:after{content:'';position:absolute;inset:18px;border:1px solid;opacity:.66}
+ .endpaper:after{inset:24px;border-radius:50vw 50vw 0 0;border-width:3px;border-style:double}
+ .endpaper svg{width:135%;max-width:none;position:absolute;opacity:.65}
+ .left.endpaper svg{right:30%}
+ .right.endpaper svg{left:30%}
+ .motion-on .endpaper svg{animation:wheel 150s linear infinite}
+ @keyframes wheel{to{rotate:360deg}}
+ .motion-on .is-opening .endpaper{animation:open-wings 1.7s cubic-bezier(.65,0,.12,1) both}
+ @keyframes open-wings{to{transform:rotateY(var(--fold));opacity:0}}
+ .edition-16 .endpaper:after,.edition-20 .endpaper:after,.edition-14 .endpaper:after{border-radius:0}
+ .edition-16 .endpaper svg,.edition-18 .endpaper svg{display:none}
+}
+.experience.curated .invitation-gate{scrollbar-width:none}
+.experience.immersive.cinema:is(.edition-02,.edition-06,.edition-09,.edition-19,.edition-21,.edition-22)[class][class] .invitation-gate .gate-content button.wax-seal{
+ flex-direction:column;gap:5px;padding:0;border:none!important;background:none!important;outline:none;box-shadow:none
+}
+.experience.immersive.cinema:is(.edition-02,.edition-06,.edition-09,.edition-19,.edition-21,.edition-22)[class][class] .invitation-gate .gate-content button.wax-seal small{
+ padding:7px 14px;border-radius:22px;background:var(--seal-tone,#52292b);border:1px solid #ecd19a
+}
+.experience:is(.edition-02,.edition-06,.edition-09,.edition-19,.edition-21,.edition-22) .engraving{width:clamp(40px,7.5svh,70px);outline:1px solid #ffeabe;outline-offset:2px}
+.experience.immersive.cinema:is(.edition-03,.edition-12,.edition-13,.edition-15)[class][class] .invitation-gate .gate-content button.wax-seal{flex-direction:row-reverse;padding:5px 5px 5px 19px;border-radius:0 50px 50px 0}
+.experience.immersive.cinema[class][class] .invitation-gate .gate-content button.wax-seal:focus-visible{outline:3px solid #ffdf89;outline-offset:4px}
+.experience.motion-off .rituals .ritual-card,.experience.motion-off .rituals .event-photo img{animation:none!important;transform:none;transition:none}
+@media(prefers-reduced-motion:reduce){.motion-on .endpaper svg,.motion-on.curated .edition-panel .edition-art{animation:none}}
+

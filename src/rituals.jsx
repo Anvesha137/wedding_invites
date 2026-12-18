@@ -33,6 +33,7 @@ export function direction(d){
 const motifs=['vine','rhythm','sun','fire','stars'];
 const colours=['#385a43','#4b345f','#a55a08','#902f28','#26385a'];
 const ordinal=i=>String(i+1).padStart(2,'0');
+const palettes=[['#558359','#e2ac3c','#edb5b3'],['#633468','#203a67','#cda465'],['#ffbc00','#fc8131','#fffaf1'],['#a62037','#e3b661','#fdc6af'],['#171729','#97829f','#f6d9b1']]
 function photo(d,e){return d.storybook&&!d.realEvents?'/artwork/illustrated/events/'+e.id+'.webp':e.image}
 
 function Motif({index}){
@@ -46,7 +47,7 @@ function Motif({index}){
 }
 
 export function Rituals({d}){
- const [active,setActive]=useState(0),[all,setAll]=useState(false);
+ const [active,setActive]=useState(0),[all,setAll]=useState(true);
  const touch=useRef(null),stage=useRef(null);
  const {id,title,mode}=direction(d);
  const choose=i=>{
@@ -71,18 +72,20 @@ export function Rituals({d}){
  if(!touch.current||all)return;const x=e.changedTouches[0].clientX-touch.current.clientX,y=e.changedTouches[0].clientY-touch.current.clientY;
  if(Math.abs(x)>55&&Math.abs(x)>Math.abs(y)*1.5)choose(active+(x<0?1:-1));touch.current=null;
  }}>
- {eventTemplates.map((e,i)=><article key={e.id} hidden={!all&&active!==i} className={'ritual-card event-'+e.id} style={{'--n':i,'--tone':colours[i]}}>
+ {eventTemplates.map((e,i)=><article key={e.id} hidden={!all&&active!==i} className={'ritual-card event-'+e.id} id={'ritual-'+e.id} style={{'--n':i,'--tone':colours[i]}}>
  <div className="event-photo"><img src={photo(d,e)} alt={e.imageAlt} loading="lazy"/><div className="ritual-flecks" aria-hidden="true">{Array.from({length:11},(_,j)=><b key={j} style={{'--j':j,left:(j*37%98)+'%'}}/>)}</div></div>
  <div className="ritual-copy">
  <header><Motif index={i}/><div><time dateTime={e.start}>{e.day} · {e.time} IST</time><h3>{e.name}</h3></div></header>
  <p>{e.note}</p>
- <dl><div><dt>Venue</dt><dd>{e.venue}<br/>{wedding.venue.name}, {d.city}</dd></div><div><dt>Dress code</dt><dd>{e.dress}</dd></div></dl>
+ <dl><div><dt>Venue</dt><dd>{e.venue}<br/>{wedding.venue.name}, {d.city}</dd></div><div><dt>Dress code</dt><dd>{e.dress}<span className="fabric" aria-hidden="true">{palettes[i].map(c=><i key={c} style={{backgroundColor:c}}/>)}</span></dd></div></dl>
  <div className="ritual-actions"><a href={mapsLink(e.mapsQuery||wedding.venue.mapsQuery||d.city+' India')} target="_blank" rel="noreferrer">Google Maps ↗</a><button onClick={()=>downloadCalendar(e,d)}>Add to Calendar +</button></div>
  </div></article>)}
  </div>;
  const bottom=['film','fan','shore','stack','stamps','seal'].includes(mode);
  return <section id="celebrate" className={'w-section rituals rituals-'+id+' mode-'+mode+(all?' full-programme':'')}>
- <div className="ritual-heading"><div><span>{eventTemplates[0].day} – {eventTemplates.at(-1).day} · {d.city}</span><h2>{title}</h2></div><button type="button" aria-pressed={all} onClick={()=>setAll(v=>!v)}>{all?'Back to explorer':'View all five'}</button></div>
+ <div className="ritual-heading"><div><span>{eventTemplates[0].day} – {eventTemplates.at(-1).day} · {d.city}</span><h2>{title}</h2></div><button type="button" aria-pressed={all} onClick={()=>setAll(v=>!v)}>{all?'Explore one at a time':'View all five'}</button></div>
+ {all&&<div className="running-order" aria-label="Jump to a celebration">{eventTemplates.map((e,i)=>
+   <a href={'#ritual-'+e.id} key={e.id}><span>{ordinal(i)}</span>{e.name}</a>)}</div>}
  <div className="ritual-layout">{!all&&!bottom&&nav}{list}{!all&&bottom&&nav}{!all&&pager}</div>
  </section>
 }

@@ -26,13 +26,15 @@ for(const design of designs){
  assert.ok(!html.includes('wedding-nav')&&!html.includes('demo-bar'),design.name+': no navbar');
  assert.ok(html.includes(design.storybook?'fixed-invitation-scene':'immersive-scene')&&html.includes(design.portrait?'mandir-sky':'opening-scene'),design.name+': layered background and illustrated opening');
  for(const id of ['welcome',...required]) assert.equal((html.match(new RegExp(`id="${id}"`,'g'))||[]).length,1,`${design.name}: ${id}`);
+ assert.ok(html.includes('class="engraving"') && html.includes('full-programme'));
+ assert.equal((html.match(/class="fabric"/g)||[]).length,5);
  const guide=html.match(/rituals-[a-z]+ mode-([a-z]+)/)?.[1];
  const opening=html.match(/passage-([a-z]+)/)?.[1];
  assert.ok(guide&&!guides.has(guide),design.name+' needs a distinct ceremony guide');
  assert.ok(opening&&!openings.has(opening),design.name+' needs a distinct entrance');
  guides.add(guide);openings.add(opening);
  assert.equal((html.match(/class="ritual-card event-/g)||[]).length,5);
- assert.equal((html.match(/hidden="" class="ritual-card event-/g)||[]).length,4);
+ assert.equal((html.match(/hidden="" class="ritual-card event-/g)||[]).length,0);
  const actualOrder=[...required].sort((a,b)=>html.indexOf('id="'+a+'"')-html.indexOf('id="'+b+'"'));
  assert.deepEqual(actualOrder,presentation(design).sections);
  assert.ok(!orders.has(actualOrder.join()),design.name+' repeats a page layout');
@@ -94,6 +96,11 @@ console.log('PASS scroll-linked unfurl: endpoints, continuous intermediate posit
 console.log('PASS countdown rollover, calendar timezone, audio file, and Sheets validation/deduplication/formula escaping.');
 writeFileSync('verification.txt','PASS: 22 unique themes and page layouts; complete feature coverage in every server-rendered page; Ganesh-first covers and heroes; five local event images on each theme (110 placements); 22 distinct ceremony guides and opening modes; keyboard-accessible date reveals; all five events and event calendars; countdown rollover and elapsed-date handling; original WAV file; mocked Sheets validation, idempotency and formula escaping.\nProduction build: run npm run build.\nBrowser QA: checked 22 phone-width covers and silent openings, inspected mobile event layouts and sampled desktop. Physical-device QA pending.\nGoogle Sheets: intentionally unconfigured placeholder; no live submission tested.\n');
 
+const signs = readFileSync('src/keepsakes.jsx','utf8')
+const releases = [...signs.matchAll(/\w+:\['([^']+)','([^']+)'\]/g)]
+assert.equal(new Set(releases.map(m=>m[1])).size,22)
+assert.equal(new Set(releases.map(m=>m[2])).size,22)
+console.log('PASS 22 unique engraved opening symbols and release paths')
 const {collection} = await import('./src/designs.js')
 assert.equal(new Set(collection.map(d=>d.slug)).size, 23)
 const royal = collection.find(d=>d.id==='23')

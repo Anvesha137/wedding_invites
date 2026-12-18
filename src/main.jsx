@@ -5,6 +5,7 @@ import './styles.css'
 
 import { collection as designs } from './designs'
 import { ThemePreview, WeddingSite } from './weddings'
+import './atelier.css'
 const filters = ['All', 'Heritage', 'Royal', 'Romantic', 'Playful', 'Modern', 'Luxury']
 
 function App() {

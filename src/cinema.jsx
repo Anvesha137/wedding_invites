@@ -4,16 +4,25 @@ import {cinemaProfile,cameraState} from './cinema-config';
 
 export function useCinema(root,enabled,opened){
  useEffect(()=>{
-  const el=root.current;if(!el)return;let frame=0,x=0,y=0;const cards=[...el.querySelectorAll('.event-photo,.album-photo')];
+  const el=root.current;if(!el)return;let frame=0,x=0,y=0;const cards=[...el.querySelectorAll('.ritual-card,.album-photo,.person-card,.arrival figure,.story-timeline article')];
   function update(){frame=0;const c=enabled&&opened?cameraState(scrollY,innerHeight,x,y):cameraState(0,1);
    for(const [key,value] of Object.entries(c))el.style.setProperty('--camera-'+key,String(value));
-   if(enabled&&opened)for(const card of cards){const rect=card.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)continue;const p=Math.max(-1,Math.min(1,(rect.top+rect.height/2-innerHeight/2)/innerHeight));card.style.setProperty('--local-depth',p.toFixed(3));}
+   if(!enabled||!opened)return;
+   const rects=cards.map(card=>card.getBoundingClientRect());
+   rects.forEach((rect,i)=>{
+     if(!rect.height||rect.bottom < -120||rect.top>innerHeight+120)return;
+     const progress=(rect.top+rect.height/2-innerHeight/2)/((innerHeight+rect.height)/2);
+     cards[i].style.setProperty('--local-depth', Math.max(-1,Math.min(1,progress)).toFixed(3));
+     if(rect.top<innerHeight*.97)cards[i].classList.add('in-frame');
+   });
   }
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
+  const watch=enabled&&opened&&typeof ResizeObserver!=='undefined'?new ResizeObserver(schedule):null;
+  if(watch)cards.forEach(card=>watch.observe(card));
   const pointer=e=>{if(e.pointerType!=='mouse')return;x=e.clientX/innerWidth*2-1;y=e.clientY/innerHeight*2-1;schedule()};
   const reset=()=>{x=0;y=0;schedule()};update();
   if(enabled&&opened){addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('pointermove',pointer,{passive:true});document.documentElement.addEventListener('pointerleave',reset);}
-  return()=>{cancelAnimationFrame(frame);removeEventListener('scroll',schedule);removeEventListener('resize',schedule);removeEventListener('pointermove',pointer);document.documentElement.removeEventListener('pointerleave',reset)};
+  return()=>{watch?.disconnect();cancelAnimationFrame(frame);removeEventListener('scroll',schedule);removeEventListener('resize',schedule);removeEventListener('pointermove',pointer);document.documentElement.removeEventListener('pointerleave',reset)};
  },[root,enabled,opened]);
 }
 

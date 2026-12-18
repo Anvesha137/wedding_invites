@@ -21,5 +21,9 @@ css.walkDecls(/^--(folio|mobile)$/,decl=>{
  assert.ok(!set.has(decl.value),'Duplicate ceremony layout '+decl.value);
  set.add(decl.value);
 });
+css.walkDecls('--reverse-side', decl=>check(decl.value));
+const releases = new Set();
+css.walkDecls('--unfold', decl=>releases.add(decl.value));
+assert.ok(releases.size>=22);
 assert.equal(plans.size,22);assert.equal(mobile.size,22);
 console.log('PASS all 44 shipped desktop and mobile ceremony compositions are distinct rectangular grids with all five content areas.');
