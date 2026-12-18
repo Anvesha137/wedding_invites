@@ -93,3 +93,17 @@ console.log('PASS Ganesh-first openings, 110 event-image placements, 22 ceremony
 console.log('PASS scroll-linked unfurl: endpoints, continuous intermediate positions, down/up reversibility.');
 console.log('PASS countdown rollover, calendar timezone, audio file, and Sheets validation/deduplication/formula escaping.');
 writeFileSync('verification.txt','PASS: 22 unique themes and page layouts; complete feature coverage in every server-rendered page; Ganesh-first covers and heroes; five local event images on each theme (110 placements); 22 distinct ceremony guides and opening modes; keyboard-accessible date reveals; all five events and event calendars; countdown rollover and elapsed-date handling; original WAV file; mocked Sheets validation, idempotency and formula escaping.\nProduction build: run npm run build.\nBrowser QA: checked 22 phone-width covers and silent openings, inspected mobile event layouts and sampled desktop. Physical-device QA pending.\nGoogle Sheets: intentionally unconfigured placeholder; no live submission tested.\n');
+
+const {collection} = await import('./src/designs.js')
+assert.equal(new Set(collection.map(d=>d.slug)).size, 23)
+const royal = collection.find(d=>d.id==='23')
+assert.equal(royal.category, 'Royal')
+const html = readFileSync('public'+royal.url,'utf8')
+const files = html.match(/\/mewar\/assets\/[\w.-]+/g)
+assert.equal(files.length,2)
+const bundle = files.map(file=>readFileSync('public'+file,'utf8')).join('')
+assert.ok(bundle.includes('appsScriptUrl:``'))
+const media = new Set(bundle.match(/\/mewar\/assets\/[\w./-]+/g))
+assert.ok(media.size>=2)
+for(const file of media) assert.ok(readFileSync('public'+file).length>1000)
+console.log('PASS Royal Indian Wedding gallery entry, local assets and demo RSVP')

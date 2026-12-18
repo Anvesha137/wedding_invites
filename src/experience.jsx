@@ -4,7 +4,7 @@ import {EditionTitle,EditionCover} from './editions';
 import {AyodhyaScene} from './ayodhya';
 import React,{useEffect,useRef,useState} from 'react';
 import {Art} from './weddings';
-import {designs} from './designs';
+import {collection as designs} from './designs';
 import {wedding,eventTemplates,presentation,countdownParts,mapsLink,downloadCalendar,ceremonyDate,ceremonyTime,initials} from './wedding-config';
 import './experience.css';
 import {GaneshBlessing,FloralCorners,DateReveal} from './invitation-details';

@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { ArrowDownRight, ArrowUpRight, Check, Heart, Menu, X } from 'lucide-react'
 import './styles.css'
 
-import { designs } from './designs'
+import { collection as designs } from './designs'
 import { ThemePreview, WeddingSite } from './weddings'
 const filters = ['All', 'Heritage', 'Royal', 'Romantic', 'Playful', 'Modern', 'Luxury']
 
@@ -87,7 +87,10 @@ Please share the details and next steps. Thank you!`
         </div>
         <div className="template-grid">
           {visibleDesigns.map(d => <article key={d.id} className={`template-card ${selected === d.id ? 'is-selected' : ''}`}>
-            <div className="card-preview"><a href={`?theme=${d.slug}`} style={{width: "100%", height: "100%"}} aria-label={`Open ${d.name} website`}><ThemePreview design={d} /></a></div>
+            <div className="card-preview"><a href={`?theme=${d.slug}`} style={{width: "100%", height: "100%"}} aria-label={`Open ${d.name} website`}>{d.url ? (
+              <iframe title={d.name} src={d.url} loading="lazy" tabIndex={-1} aria-hidden="true"
+                style={{pointerEvents:'none', border:0, width:'200%', height:'200%', transform:'scale(.5)', transformOrigin:'top left', display:'block'}} />
+            ) : <ThemePreview design={d} />}</a></div>
             <div className="card-info">
               <div className="card-meta"><span>{Number(d.id)>=21?'NEW · Royal':d.category}</span><span>NO. {d.id}</span></div>
               <h3>{d.name}</h3><p>{d.mood}</p>
@@ -118,7 +121,7 @@ Please share the details and next steps. Thank you!`
             <label>Wedding city *<input required value={form.city} onChange={e => update('city', e.target.value)} placeholder="e.g. Indore" /></label>
           </div>
           <label className="full-label">Selected template *</label>
-          <div className="selected-template"><div className="selected-swatch" style={{ background: selectedDesign.bg }}><span style={{ color: selectedDesign.ink }}>A<span>&</span>M</span></div><div><strong>{selectedDesign.name}</strong><small>{selectedDesign.category} · Design {selectedDesign.id}</small></div><button type="button" onClick={() => document.getElementById('collection').scrollIntoView({ behavior: 'smooth' })}>Change</button></div>
+          <div className="selected-template"><div className="selected-swatch" style={{ background: selectedDesign.bg }}><span style={{ color: selectedDesign.ink }}>A<span>&</span>{selectedDesign.monogram || 'M'}</span></div><div><strong>{selectedDesign.name}</strong><small>{selectedDesign.category} · Design {selectedDesign.id}</small></div><button type="button" onClick={() => document.getElementById('collection').scrollIntoView({ behavior: 'smooth' })}>Change</button></div>
           <div className="form-grid extra-fields">
             <label>What are you celebrating?<select value={form.celebration} onChange={e => update('celebration', e.target.value)}><option>Wedding</option><option>Engagement</option><option>Wedding + Engagement</option><option>Destination Wedding</option><option>Other celebration</option></select></label>
             <label>When do you need it?<select value={form.timeline} onChange={e => update('timeline', e.target.value)}><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>In 2–3 months</option><option>Just exploring for now</option></select></label>
@@ -138,7 +141,8 @@ Please share the details and next steps. Thank you!`
 
 const requestedTheme = new URLSearchParams(location.search).get('theme')
 const theme = designs.find(d => d.slug === requestedTheme || d.legacySlug === requestedTheme)
-createRoot(document.getElementById('root')).render(<React.StrictMode>{theme ? <WeddingSite design={theme} /> : <App />}</React.StrictMode>)
+if (theme?.url) location.replace(theme.url)
+else createRoot(document.getElementById('root')).render(<React.StrictMode>{theme ? <WeddingSite design={theme} /> : <App />}</React.StrictMode>)
 
 
 import './responsive.css'

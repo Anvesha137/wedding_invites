@@ -70,3 +70,7 @@ Validation: npm run build; node verify.mjs; node verify-responsive.mjs; node ver
 
 ## Ayodhya
 Open /?theme=ayodhya. This design uses a dedicated continuous temple scene, with separate original portrait and landscape images. Ganesh, hanging bells, a star field and the couple's names lead into the date and family blessing. The opening and first scroll were checked in the in-app browser at desktop and phone sizes. Chrome was unavailable while the desktop was locked.
+
+### Royal Indian Wedding (23)
+
+Open /?theme=royal-indian-wedding or /mewar/index.html. This is the compiled public build from https://aarav-ananya-royal-indian-wedding.ai.studio/ with asset paths scoped to /mewar/. It has independent wedding details and demo RSVP. Google Fonts and Unsplash images load remotely. For content changes export the editable project from AI Studio and rebuild with base /mewar/.

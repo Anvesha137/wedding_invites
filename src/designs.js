@@ -35,3 +35,10 @@ referenceCollection.forEach((r,i)=>{const d=designs[i];d.legacySlug=d.slug;d.nam
 Object.assign(designs.find(d=>d.slug==='ayodhya'),{image:'/artwork/fixed/ayodhya-wide.webp', portrait:'/artwork/fixed/ayodhya-phone.webp',thumbnail:'/artwork/fixed/ayodhya-phone-preview.webp',bg:'#392341',ink:'#fff0dc',accent:'#f3cd91',sceneInk:'#ffebd4',mood:'A starlit temple, a rose-petal aisle and a thousand lights'});
 
 applyEditions(designs);
+
+// This standalone edition has its own renderer, soundtrack and wedding data.
+export const collection = [...designs, {
+  id: '23', slug: 'royal-indian-wedding', name: 'Royal Indian Wedding',
+  category: 'Royal', city: 'Udaipur', mood: 'Aarav & Ananya · A gold-sealed invitation to Udaipur',
+  bg: '#faf6ee', ink: '#6b1d2a', monogram: 'A', url: '/mewar/index.html'
+}]
