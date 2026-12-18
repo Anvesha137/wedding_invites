@@ -4,7 +4,7 @@ import {cinemaProfile,cameraState} from './cinema-config';
 
 export function useCinema(root,enabled,opened){
  useEffect(()=>{
-  const el=root.current;if(!el)return;let frame=0,x=0,y=0;const cards=[...el.querySelectorAll('.ritual-card,.album-photo,.person-card,.arrival figure,.story-timeline article')];
+  const el=root.current;if(!el)return;let frame=0,x=0,y=0;const cards=[...el.querySelectorAll('.ritual-card,.album-photo,.person-card,.front-art,.story-timeline article')];
   function update(){frame=0;const c=enabled&&opened?cameraState(scrollY,innerHeight,x,y):cameraState(0,1);
    for(const [key,value] of Object.entries(c))el.style.setProperty('--camera-'+key,String(value));
    if(!enabled||!opened)return;

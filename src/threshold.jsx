@@ -1,33 +1,45 @@
-import React from 'react';
-import {direction} from './rituals';
-import {wedding,ceremonyDate} from './wedding-config';
-import {GaneshBlessing} from './invitation-details';
+import React from 'react'
+import {wedding,ceremonyDate,eventTemplates,downloadCalendar} from './wedding-config'
 
-const cuts={
- ridge:[5,'y'],lantern:[7,'x'],doors:[2,'x'],fan:[6,'x'],garland:[3,'y'],reflection:[2,'y'],silk:[10,'x'],
- crescent:[2,'x'],pages:[1,'x'],fountain:[4,'x'],tide:[6,'y'],sail:[3,'x'],calendar:[1,'y'],meadow:[5,'x'],
- issue:[2,'y'],post:[3,'y'],camera:[8,'y'],orbit:[9,'x'],stage:[12,'x']
-};
-export function Threshold({design:d}){
- const {opening}=direction(d);
- if(!cuts[opening])return null;
- const [count,axis]=cuts[opening];
- return <div className={'threshold cut-'+axis} aria-hidden="true" style={{'--pieces':count}}>
- {Array.from({length:count},(_,i)=><div className="facet" key={i} style={{
- '--part':i,'--delay':(i*.065)+'s','--sign':i<count/2?-1:1,'--odd':i%2?1:-1,'--offset':(i-(count-1)/2)
- }}><img src={d.image} alt=""/></div>)}
- </div>
-}
-const chapterLabels={blessing:'The invitation',celebrate:'Our celebrations',countdown:'Save the date',story:'Our story',couple:'Meet the couple',gallery:'Our photographs'};
+const compositions = [
+ ['horizon','serif','50% 69%'], ['horizon','script','50% 55%'],
+ ['nocturne','serif','50% 78%'], ['arch','script','50% 61%'],
+ ['portrait','script','50% 74%'], ['arcade','serif','50% 75%'],
+ ['horizon','script','50% 72%'], ['arch','serif','50% 79%'],
+ ['nocturne','script','50% 65%'], ['portrait','serif','50% 68%'],
+ ['arcade','script','50% 74%'], ['coast','script','50% 73%'],
+ ['portrait','modern','50% 72%'], ['arcade','modern','50% 70%'],
+ ['arch','script','50% 79%'], ['press','modern','50% 74%'],
+ ['coast','serif','50% 79%'], ['press','script','50% 73%'],
+ ['nocturne','serif','50% 56%'], ['portrait','serif','50% 70%'],
+ ['arch','serif','50% 60%'], ['arcade','script','50% 56%']
+]
+const firstLabel={couple:'Meet the couple',blessing:'Our invitation',story:'Our story',gallery:'Our photographs',countdown:'Save the date',celebrate:'The celebrations',visit:'Your stay',rsvp:'RSVP'}
+
 export function Arrival({design:d,heroRef,first}){
- const {opening}=direction(d);
- return <section id="welcome" ref={heroRef} tabIndex={-1} className={'arrival narrative-stage arrival-'+opening}>
- <figure><img src={d.image} alt={d.mood}/><figcaption>{d.city} &nbsp; · &nbsp; {ceremonyDate({year:'numeric'})}</figcaption></figure>
- <div className="arrival-print">
- <GaneshBlessing compact/>
- <p>{d.label}</p>
- <h1>{wedding.names[0]} <em>&amp;</em> {wedding.names[1]}</h1>
- <time dateTime={wedding.date}>{ceremonyDate()}</time>
- <div className="arrival-links"><a href={'#'+first}>{chapterLabels[first]} ↓</a><a href="#celebrate">Explore events ↗</a></div>
- </div></section>
+ const [scene,face,crop]=compositions[Number(d.id)-1]
+ const image=d.id==='22'?'/artwork/royal-mandap.webp':d.image
+ return <section ref={heroRef} tabIndex={-1} id="welcome" className={'frontispiece narrative-stage scene-'+scene+' type-'+face} style={{'--crop-position':crop}}>
+  <figure className="front-art">
+   <picture>{d.portrait&&<source media="(max-aspect-ratio:1/1)" srcSet={d.portrait}/>}
+    <img src={image} alt="" fetchpriority="high"/>
+   </picture>
+  </figure>
+  <div className="front-copy">
+   <div className="front-blessing">
+    <img src="/artwork/ganesh-blessing.webp" alt="Lord Ganesha" width="88" height="96"/>
+    <span lang="hi">॥ श्री गणेशाय नमः ॥</span>
+   </div>
+   <p className="front-kicker">{d.label||'The wedding of'}</p>
+   <h1><span>{wedding.names[0]}</span><em>&amp;</em><span>{wedding.names[1]}</span></h1>
+   <div className="front-details">
+    <time dateTime={wedding.date}>{ceremonyDate({day:'numeric',month:'long',year:'numeric'})}</time>
+    <span aria-hidden="true">✦</span><span>{d.city}</span>
+   </div>
+  </div>
+  <div className="front-foot">
+   <a href={'#'+first}>{firstLabel[first]||'Discover more'} <span aria-hidden="true">↓</span></a>
+   <button type="button" onClick={()=>downloadCalendar(eventTemplates.find(e=>e.id==='pheras'),d)}>Add to calendar <span aria-hidden="true">+</span></button>
+  </div>
+ </section>
 }

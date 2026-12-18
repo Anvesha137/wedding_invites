@@ -24,9 +24,9 @@ const orders=new Set(),guides=new Set(),openings=new Set();
 for(const design of designs){
  const html=renderToStaticMarkup(React.createElement(WeddingSite,{design}));
  assert.ok(!html.includes('wedding-nav')&&!html.includes('demo-bar'),design.name+': no navbar');
- assert.ok(html.includes(design.storybook?'fixed-invitation-scene':'immersive-scene')&&html.includes(design.portrait?'mandir-sky':'opening-scene'),design.name+': layered background and illustrated opening');
+ assert.ok(html.includes(design.storybook?'fixed-invitation-scene':'immersive-scene')&&html.includes(design.portrait?'mandir-sky':'class="vista"'),design.name+': layered background and illustrated opening');
  for(const id of ['welcome',...required]) assert.equal((html.match(new RegExp(`id="${id}"`,'g'))||[]).length,1,`${design.name}: ${id}`);
- assert.ok(html.includes('class="engraving"') && html.includes('full-programme'));
+ assert.ok(html.includes('lotus-wax.png') && html.includes('full-programme'));
  assert.equal((html.match(/class="fabric"/g)||[]).length,5);
  const guide=html.match(/rituals-[a-z]+ mode-([a-z]+)/)?.[1];
  const opening=html.match(/passage-([a-z]+)/)?.[1];
@@ -35,6 +35,8 @@ for(const design of designs){
  guides.add(guide);openings.add(opening);
  assert.equal((html.match(/class="ritual-card event-/g)||[]).length,5);
  assert.equal((html.match(/hidden="" class="ritual-card event-/g)||[]).length,0);
+ assert.ok(html.includes('frontispiece narrative-stage') && html.includes('class="front-details"'));
+ assert.ok(html.indexOf('id="welcome"')<html.indexOf('<main>'), 'welcome must be outside the narrow reading column');
  const actualOrder=[...required].sort((a,b)=>html.indexOf('id="'+a+'"')-html.indexOf('id="'+b+'"'));
  assert.deepEqual(actualOrder,presentation(design).sections);
  assert.ok(!orders.has(actualOrder.join()),design.name+' repeats a page layout');
@@ -62,11 +64,11 @@ for(const design of designs){
  assert.equal((html.match(/class="event-photo"/g)||[]).length,5);
  assert.equal((html.match(/src="\/artwork\/ganesh-blessing.webp"/g)||[]).length,2);
  for(const event of eventTemplates)assert.ok(html.includes(`src="${design.storybook&&!design.realEvents?'/artwork/illustrated/events/'+event.id+'.webp':event.image}"`));
- assert.ok(html.includes('Tap to reveal the date'));if(design.portrait){assert.ok(html.includes(design.portrait));assert.ok(!html.includes('cinema-portal'));}else{assert.ok(html.includes(design.edition?'edition-cover':'cinema-portal'));assert.ok(html.includes('cinema-atmosphere'));}assert.ok(html.includes('cinema-date-stage'));
+ assert.ok(html.includes('Tap to reveal the date'));if(design.portrait){assert.ok(html.includes(design.portrait));assert.ok(!html.includes('cinema-portal'));}else{assert.ok(html.includes('open-suite'));assert.ok(html.includes('cinema-atmosphere'));}assert.ok(html.includes('cinema-date-stage'));
  if(design.id==='22'){assert.ok(html.includes('opening-carved-doors'));assert.ok(html.includes('layout-palacegarden'));}
  if(design.id==='21'){assert.ok(html.includes('royal-scroll-sheet'));assert.ok(html.includes('Scroll gallery right'));assert.ok(html.includes('opening-royal-panels'));}
- const cover=html.slice(html.indexOf('class="gate-content"'),html.indexOf('class="experience-content"'));
- assert.ok(cover.indexOf('ganesh-blessing')<cover.indexOf('id="invitation-title"'));
+ const cover=html.slice(html.indexOf('class="suite-dialog'),html.indexOf('class="experience-content"'));
+ assert.ok(cover.includes('ganesh-blessing')&&cover.indexOf('ganesh-blessing')<cover.indexOf('id="invitation-title"'));
  renderToStaticMarkup(React.createElement(ThemePreview,{design}));
  console.log('PASS '+design.id+' '+design.name+' — all required features, '+presentation(design).layout+' layout');
 }
@@ -96,11 +98,10 @@ console.log('PASS scroll-linked unfurl: endpoints, continuous intermediate posit
 console.log('PASS countdown rollover, calendar timezone, audio file, and Sheets validation/deduplication/formula escaping.');
 writeFileSync('verification.txt','PASS: 22 unique themes and page layouts; complete feature coverage in every server-rendered page; Ganesh-first covers and heroes; five local event images on each theme (110 placements); 22 distinct ceremony guides and opening modes; keyboard-accessible date reveals; all five events and event calendars; countdown rollover and elapsed-date handling; original WAV file; mocked Sheets validation, idempotency and formula escaping.\nProduction build: run npm run build.\nBrowser QA: checked 22 phone-width covers and silent openings, inspected mobile event layouts and sampled desktop. Physical-device QA pending.\nGoogle Sheets: intentionally unconfigured placeholder; no live submission tested.\n');
 
-const signs = readFileSync('src/keepsakes.jsx','utf8')
-const releases = [...signs.matchAll(/\w+:\['([^']+)','([^']+)'\]/g)]
-assert.equal(new Set(releases.map(m=>m[1])).size,22)
-assert.equal(new Set(releases.map(m=>m[2])).size,22)
-console.log('PASS 22 unique engraved opening symbols and release paths')
+const suites=[...readFileSync('src/unveil.jsx','utf8').matchAll(/^ \['([^']+)','([^']+)','([^']+)','([^']+)'\]/gm)].map(m=>m.slice(1))
+assert.equal(new Set(suites.map(row=>row[3])).size,22)
+assert.equal(new Set(suites.map(row=>row[2])).size,22)
+console.log('PASS 22 opening actions and departure paths')
 const {collection} = await import('./src/designs.js')
 assert.equal(new Set(collection.map(d=>d.slug)).size, 23)
 const royal = collection.find(d=>d.id==='23')

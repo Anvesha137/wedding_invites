@@ -1,0 +1,116 @@
+/* One level composition, with a dedicated image plane for depth. */
+.experience.immersive.cinema #welcome.frontispiece{
+ --inset:clamp(18px,3vw,54px);--pad:clamp(40px,6vw,112px);--type-size:clamp(58px,min(7.5vw,11svh),123px);
+ position:relative;isolation:isolate;display:grid;align-items:center;grid-template-columns:1fr 1fr;
+ grid-template-areas:"art copy";margin:0 auto;width:100%;max-width:none;min-height:max(610px,100svh);height:auto;padding:var(--pad) var(--pad) max(96px,11svh);overflow:hidden;
+ background:var(--bg);color:var(--ink);text-align:center;outline:none;perspective:none
+}
+.frontispiece:after{content:'';position:absolute;inset:var(--inset);border:1px solid color-mix(in srgb,currentColor 40%,transparent);pointer-events:none;z-index:2}
+.frontispiece .front-art{grid-area:art;position:relative;margin:0;overflow:hidden;width:100%;height:clamp(415px,68svh,830px);isolation:isolate}
+.front-art picture,.front-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--crop-position)}
+.motion-on .front-art picture{transform:translate3d(calc(-.5px * var(--camera-x,0)),calc(var(--local-depth,0)*-6%),0) scale(1.15);transition:transform .22s ease-out}
+.front-copy{grid-area:copy;position:relative;z-index:1;justify-self:center;min-width:0;width:100%;display:flex;align-items:center;flex-direction:column;padding:10px 0;gap:clamp(13px,2.2svh,27px)}
+.front-blessing{display:grid;justify-items:center;gap:6px;font:400 clamp(14px,1.12vw,19px)/1.45 Georgia}
+.front-blessing img{width:auto;height:clamp(64px,10svh,108px);object-fit:contain;filter:drop-shadow(0 2px 4px #7d3e1926)}
+.experience #welcome .front-kicker{margin:0;color:inherit;font:500 clamp(10px,.9vw,14px)/1.6 'DM Sans',sans-serif;letter-spacing:.26em;text-transform:uppercase}
+.experience.immersive.cinema #welcome.frontispiece .front-copy h1{display:flex;flex-direction:column;align-items:center;gap:0;color:inherit;text-shadow:inherit;font:500 var(--type-size)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-.045em;text-transform:none;margin:0 0 .14em;padding:0}
+.experience.immersive.cinema #welcome.type-script .front-copy h1{font:400 calc(var(--type-size)*1.15)/1 'Great Vibes',Georgia,serif;letter-spacing:0}
+.experience.immersive.cinema #welcome.type-modern .front-copy h1{font:400 calc(var(--type-size)*.86)/1.03 Georgia,serif;text-transform:uppercase;letter-spacing:.055em}
+.front-copy h1 em{display:flex;justify-content:center;align-items:center;gap:.5em;font:italic .4em/1.28 Georgia;letter-spacing:normal;margin:0}
+.front-copy h1 em:before,.front-copy h1 em:after{content:'';width:1.6em;height:1px;background:currentColor;opacity:.47}
+.front-details,.front-foot{display:flex;align-items:center;justify-content:center;font:500 clamp(11px,1vw,15px)/1.5 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;gap:14px}
+.front-foot{position:absolute;bottom:calc(var(--inset) + 8px);left:var(--pad);right:var(--pad);justify-content:space-between;z-index:3;gap:8px}
+.front-foot a,.front-foot button{background:none;color:inherit;font:500 11px/1.45 'DM Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border:0;padding:4px 0;min-height:44px;cursor:pointer;gap:9px}
+.front-foot span{font:18px Georgia}
+.front-foot :is(a,button):hover{text-decoration:underline;text-underline-offset:6px}
+.scene-arch .front-art{border-radius:50% 50% 0 0 / 40% 40% 0 0;max-width:52svh;justify-self:center;outline:1px solid var(--accent);outline-offset:8px}
+.experience.immersive.cinema #welcome.scene-portrait{grid-template-areas:"copy art";grid-template-columns:44fr 56fr}
+.scene-portrait .front-art{border-radius:2px;outline:1px solid var(--accent);outline-offset:-9px}
+.experience.immersive.cinema #welcome.scene-press{grid-template-columns:54fr 46fr;--type-size:clamp(56px,min(6vw,11svh),112px)}
+.scene-press .front-copy{border-block:1px solid currentColor;width:85%;padding-block:32px}
+.scene-press .front-art{height:74svh}
+.edition-16 .front-art{filter:grayscale(1)}
+.experience.immersive.cinema #welcome:is(.scene-nocturne,.scene-horizon,.scene-coast){display:flex;justify-content:center;align-items:flex-start;padding:clamp(36px,6svh,82px) var(--pad) 100px;color:#fff4de;text-shadow:0 2px 16px #0c0a18a8}
+.frontispiece:is(.scene-horizon,.scene-nocturne,.scene-coast) .front-art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.frontispiece:is(.scene-horizon,.scene-nocturne,.scene-coast) .front-art:after{content:'';position:absolute;inset:0;background:linear-gradient(#080d249e,#100f255e 46%,transparent 74%,#0b0719bd)}
+.experience.immersive.cinema #welcome:is(.scene-horizon,.scene-coast) .front-copy h1{flex-direction:row;gap:.27em}
+:is(.scene-horizon,.scene-coast) h1 em:before,:is(.scene-horizon,.scene-coast) h1 em:after{display:none}
+.experience.immersive.cinema #welcome.scene-nocturne{align-items:center;justify-content:flex-start}
+.scene-nocturne .front-copy{width:51%}
+.frontispiece.scene-nocturne .front-art:after{background:linear-gradient(90deg,#0b0c23ce,transparent 87%),linear-gradient(transparent 66%,#0b0719c9)}
+.experience.immersive.cinema #welcome.scene-coast{color:var(--ink);text-shadow:none;align-items:center}
+.frontispiece.scene-coast .front-art:after{background:linear-gradient(transparent 60%,#10090980)}
+.scene-coast .front-copy{width:auto;padding:4svh 5vw;background:color-mix(in srgb,var(--bg) 93%,transparent);outline:1px solid var(--accent);outline-offset:-10px}
+.scene-coast .front-foot{color:white;text-shadow:0 1px 5px #241714}
+.experience.immersive.cinema #welcome.scene-arcade{display:flex;justify-content:center;align-items:flex-start;padding-top:clamp(28px,5svh,64px);--type-size:clamp(56px,7vw,95px)}
+.scene-arcade .front-art{position:absolute;inset:auto 0 0;height:57%;width:100%;mask-image:linear-gradient(transparent,#000 40%)}
+.experience.immersive.cinema #welcome.scene-arcade .front-copy h1{flex-direction:row;gap:.32em}
+.scene-arcade h1 em:before,.scene-arcade h1 em:after{display:none}
+.scene-arcade .front-foot{color:white}
+.scene-arcade .front-art:after{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#150c14ad)}
+@media(max-width:760px){
+ .experience.immersive.cinema #welcome.frontispiece{
+  --inset:13px;--pad:25px;--type-size:clamp(38px,11.5vw,70px);min-height:max(610px,100svh);
+  grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "art";grid-template-rows:auto 1fr;
+  gap:18px;padding:30px var(--pad) 78px
+ }
+ .front-copy{gap:12px}
+ .front-blessing{font-size:14px}.front-blessing img{height:clamp(50px,8svh,80px)}
+ .experience.immersive.cinema #welcome.frontispiece .front-copy h1{flex-direction:row;gap:.18em}
+ .front-copy h1 em:before,.front-copy h1 em:after{display:none}
+ .front-details{font-size:11px;letter-spacing:.08em;gap:8px}
+ .front-foot{right:60px;bottom:19px}
+ .front-foot a,.front-foot button{font-size:10px;gap:4px;letter-spacing:.04em}
+ .front-foot span{font-size:14px}
+ .frontispiece:is(.scene-portrait,.scene-press,.scene-arch) .front-art{position:absolute;inset:0;min-height:205px;height:100%;max-width:none}
+ .scene-arch .front-art{width:90%;margin:auto;outline-offset:5px}
+ .scene-press .front-copy{border-top:none;width:100%;padding-block:0 14px}
+ .experience.immersive.cinema #welcome.scene-press{grid-template-areas:"art" "copy";grid-template-rows:1fr auto}
+ .experience.immersive.cinema #welcome.scene-nocturne{align-items:flex-start;justify-content:center}
+ .scene-nocturne .front-copy{width:100%}
+ .experience.immersive.cinema #welcome:is(.scene-nocturne,.scene-horizon) .front-copy h1{flex-direction:column;font-size:clamp(57px,9svh,86px);gap:0}
+ .frontispiece.scene-nocturne .front-art:after{background:linear-gradient(#0808209c,#06061e4d 53%,transparent 72%,#090b1ad6)}
+ .scene-coast .front-copy{width:100%;padding:30px 12px}
+ .experience.immersive.cinema #welcome.scene-coast .front-copy h1{font-size:10.2vw}
+ .scene-arcade .front-art{height:63%}
+}
+@media(max-width:360px){
+ .front-foot a,.front-foot button{letter-spacing:0;font-size:9px}
+ .front-foot{right:48px;left:19px}
+ .front-details{font-size:10px}
+}
+.motion-on.invitation-open .front-foot{animation:foot-arrive .8s ease-out backwards}
+@keyframes foot-arrive{from{opacity:0;translate:0 10px}}
+/* Keep photography, lettering and paper square to the reader. */
+.edition-preview .edition-type,.edition-preview .edition-type .edition-names span,.edition-preview .edition-monogram,
+.experience.immersive.cinema .rituals .ritual-panels article.ritual-card,
+.experience.immersive.cinema .rituals .ritual-panels .event-photo,
+.experience.immersive.cinema :is(.album-photo,.person-card,.story-timeline article,.portrait,.event-photo img,.story-timeline img,.album-photo img){rotate:none!important}
+.edition-preview .edition-type .edition-names span{translate:none!important}
+.experience.immersive.cinema.motion-on .rituals.full-programme .ritual-panels .ritual-card.in-frame{animation:level-entry .9s var(--curve) backwards}
+.full-programme:is(.mode-film,.mode-calendar,.mode-seal,.mode-days){--level-entry:translate3d(0,-26px,0) scaleY(.91)}
+.full-programme:is(.mode-book,.mode-stamps,.mode-herbarium,.mode-steps){--level-entry:translate3d(-6%,0,0)}
+.full-programme:is(.mode-tiles,.mode-compass,.mode-orbit,.mode-moon){--level-entry:scale(.86)}
+.full-programme:is(.mode-windows,.mode-shore,.mode-ribbon,.mode-fan){--level-entry:translate3d(6%,0,0)}
+@keyframes level-entry{from{opacity:0;transform:var(--level-entry,translate3d(0,40px,-75px) scale(.955))}}
+.experience.immersive.cinema[class] :is(.album-photo,.person-card,.story-timeline article,.portrait,.album-photo img,.portrait img){transform:none!important}
+.experience.immersive.cinema.motion-on .album-photo img{scale:1.08;translate:0 calc(var(--local-depth,0)*3%)}
+@media(prefers-reduced-motion:reduce){.front-art picture,.front-copy,.front-foot{animation:none!important;transition:none!important;transform:none!important}}
+
+.experience.cinema-temple.invitation-open>.experience-content{animation:none}
+@media(max-width:760px){
+ .experience.immersive.cinema #welcome.type-modern .front-copy h1{font-size:8.7vw}
+ .experience.immersive.cinema #welcome.scene-press .front-copy h1{font-size:9vw}
+ .experience.immersive.cinema #welcome.scene-press.type-script .front-copy h1{font-size:12vw}
+ .frontispiece .front-foot{right:66px}
+}
+@media(min-width:761px){
+ .experience.immersive.cinema #welcome.frontispiece{padding-inline:max(6vw,calc((100% - 1440px)/2))}
+ .frontispiece .front-foot{right:max(80px,var(--pad))}
+ .frontispiece .front-art picture{max-width:none}
+}
+@media(min-width:761px) and (max-width:980px){
+ .frontispiece .front-details{gap:8px;font-size:10px;letter-spacing:.09em}
+ .experience.immersive.cinema #welcome.scene-portrait.type-modern .front-copy h1{font-size:5.5vw}
+}
+
